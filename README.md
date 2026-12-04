@@ -1,31 +1,52 @@
 # ousif-adapter-usv
 
-> OUSIF USV / water-surface unmanned systems adapter (Yunzhou, etc.).
+> OUSIF 无人船（USV）适配器：水面无人设备接入（待共建）。
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-## About OUSIF
+## 关于 OUSIF
 
-OUSIF (Open Unmanned Systems Interconnection Framework) is an open interconnection standard and connector hub for UAVs, UGVs, robots, USVs and urban infrastructure.
+OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备一次接入、全域互联，平台一次开发、多品牌即插即用。
 
-- International main site (GitHub): https://github.com/OUSIF-ose
-- China mirror (Gitee): https://gitee.com/calvinusys
+- GitHub: https://github.com/OUSIF-ose ｜ Gitee: https://gitee.com/calvinusys
+- 运行参考站点：https://152.136.39.242/ousif/
+- 交流与调研演示：http://43.136.64.97/
 
-> Repositories are hosted under the `OUSIF-ose` organization. Gitee mirrors remain under `calvinusys` pending a Gitee organization.
+## 本仓库定位
 
-## Role in the project group
-
-| Item | Value |
+| 项目 | 内容 |
 |---|---|
-| Layer | Device adapter |
-| Language / format | Go |
-| Owner SIG | Adapter SIG |
-| License | Apache-2.0 |
+| 层级 | 设备适配器（无人船） |
+| 责任 SIG | Adapter SIG |
+| 许可 | Apache-2.0 |
+| 站点状态 | 设备类型已纳入；无独立目录卡片，按待共建方向处理 |
 
-## Contributing
+## 与运行中台的对应
 
-Contributions follow the CLA/DCO dual-track agreement. Code must pass unit tests, static analysis and security scanning before merge. Keep the GitHub and Gitee versions aligned through the mirror workflow.
+站点设备管理支持无人机、无人车、四足机器人、服务机器人、自动机场、无人船、固定传感器、边缘网关等类型。无人船当前可通过站点已标记「可运行」的通用通道接入：
 
-## License
+- `ousif-http`：HTTPS JSON，遥测上报、指令拉取、两阶段回执
+- `ousif-ws`：WSS JSON 长连接，复用同一消息契约与命令状态机
+- `mqtt5`：MQTT 5.0 / TLS 桥，设备独立主题、持久化收件箱与指令账本
 
-See [LICENSE](LICENSE). Apache-2.0.
+设备编码为 18 位（2 位类型 + 4 位厂商 + 12 位序列），厂商 SN 作为别名映射保留；传感器与网关需按主体用途核定编码大类。
+
+## 共建路径
+
+提交厂商接口版本、报文样例与测试水域条件，按协议转换工作台配置字段映射并发布不可变版本；完成本地安全停止与失联处置验证后再进入受控调度。
+
+## 协议口径（V1.0 草案）
+
+物模型三要素、能力分级 L1–L5（V1.0 到 L4）、六级 Topic 七通道、18 位设备编码。详见 `ousif-protocol-spec`。
+
+## 成熟度与边界
+
+站点联调环境为单节点参考实现，模拟设备与真实设备分别标记；登记身份不代表具备控制权限。真实设备须完成接口、固件、能力及安全验证证据登记。
+
+## 参与共建
+
+CLA/DCO 双轨；工具包 https://152.136.39.242/ousif/ousif-adapter-kit.zip ，共建任务 https://152.136.39.242/ousif/#adapters 。GitHub/Gitee 通过镜像工作流对齐。
+
+## 许可
+
+Apache-2.0，见 [LICENSE](LICENSE)。
