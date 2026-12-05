@@ -50,3 +50,21 @@ CLA/DCO 双轨；工具包 https://github.com/OUSIF-ose/ousif-cli/releases/downl
 ## 许可
 
 Apache-2.0，见 [LICENSE](LICENSE)。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** OUSIF unmanned surface vessel (USV) adapter; water-surface equipment onboarding is an open contribution area.
+
+**Current state:** USV is included in the site device model but has no dedicated catalog card yet. Devices can onboard through the already runnable generic channels `ousif-http` (HTTPS JSON), `ousif-ws` (WSS JSON) and `mqtt5` (MQTT 5.0/TLS), sharing the same message contract and command state machine.
+**Device identity:** 18-character code (2-digit type + 4-digit vendor + 12-digit serial); vendor SN is retained as an alias.
+**How to contribute:** Submit vendor interface version, sample messages and test-water conditions; configure field mapping in the protocol workbench and publish an immutable version. Local safety-stop and link-loss handling must be verified before controlled dispatch.
+**Maturity:** The site integration environment is a single-node reference implementation. Registered identity does not grant control permission; real devices require interface, firmware, capability and safety evidence.
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** Apache-2.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
