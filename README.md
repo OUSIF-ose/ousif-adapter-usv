@@ -37,7 +37,7 @@ OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备�
 
 ## 协议口径（V1.0 草案）
 
-物模型三要素、能力分级 L1–L5（V1.0 到 L4）、六级 Topic 七通道、18 位设备编码。详见 `ousif-protocol-spec`。
+功能簇由命令、属性、事件三要素组成；能力 Level 1–3、数据保护 L0–L3 与一致性认证 L1–L4 分别声明。南向目标 Topic 为 `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`；18 位编码（2+4+12）是待标准会议共识的内部互联标识，厂商 SN 与法定识别码作为受控别名／引用。详见 `ousif-protocol-spec`。
 
 ## 成熟度与边界
 
@@ -59,7 +59,7 @@ Apache-2.0，见 [LICENSE](LICENSE)。
 **Scope:** OUSIF unmanned surface vessel (USV) adapter; water-surface equipment onboarding is an open contribution area.
 
 **Current state:** USV is included in the site device model but has no dedicated catalog card yet. Devices can onboard through the already runnable generic channels `ousif-http` (HTTPS JSON), `ousif-ws` (WSS JSON) and `mqtt5` (MQTT 5.0/TLS), sharing the same message contract and command state machine.
-**Device identity:** 18-character code (2-digit type + 4-digit vendor + 12-digit serial); vendor SN is retained as an alias.
+**Protocol baseline (revised blueprint):** capability clusters comprise commands, attributes and events; capability Level 1–3, data-protection L0–L3 and conformance-certification L1–L4 are declared separately. The target southbound topic is `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`. The 18-character code (2+4+12) is a candidate internal interconnection identifier subject to standards-meeting consensus; vendor serial numbers and statutory identifiers remain controlled aliases or references. See `ousif-protocol-spec`.
 **How to contribute:** Submit vendor interface version, sample messages and test-water conditions; configure field mapping in the protocol workbench and publish an immutable version. Local safety-stop and link-loss handling must be verified before controlled dispatch.
 **Maturity:** The site integration environment is a single-node reference implementation. Registered identity does not grant control permission; real devices require interface, firmware, capability and safety evidence.
 
