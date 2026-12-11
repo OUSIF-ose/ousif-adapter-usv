@@ -19,7 +19,7 @@
 
 ## 参与共建
 
-欢迎通过 Issue 提出需求或认领开发，流程见[贡献指南](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md)。
+本仓库暂不接收 Issue 和 PR。需求、建议或认领开发，请到 [ousif-connector-core 的 Issues](https://github.com/OUSIF-ose/ousif-connector-core/issues) 提出，流程见[贡献指南](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md)。
 
 ## 许可
 
@@ -36,7 +36,7 @@ Apache-2.0，见 [LICENSE](LICENSE)。
 
 **Related implementation today:** [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core) (connector engineering draft) and [ousif-protocol-spec](https://github.com/OUSIF-ose/ousif-protocol-spec) (machine-readable contracts).
 
-**Contributing:** open an issue to propose or pick up work; see [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md).
+**Contributing:** this repository does not take issues or pull requests for now. To propose or pick up work, open an issue in [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core/issues); see [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md).
 
 **License:** Apache-2.0.
 
